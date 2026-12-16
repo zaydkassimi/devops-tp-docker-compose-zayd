@@ -8,7 +8,7 @@ un reverse proxy nginx, une API Python, une base PostgreSQL et un cache Redis.
 | Service | Image | Rôle |
 | ------- | ----- | ---- |
 | proxy | nginx:alpine | Reverse proxy, seul port publié : 8000 |
-| api | `${DOCKERHUB_USER}/roombook-api:1.0` (construite depuis `./api`) | API Flask (gunicorn), port interne 5000 |
+| api | `zaydkassimi/roombook-api:1.0` (construite depuis `./api`, publiée sur Docker Hub) | API Flask (gunicorn), port interne 5000 |
 | db | postgres:16 | Base de données, initialisée par `db/init.sql` |
 | cache | redis:7-alpine | Compteur de visites, persistance activée |
 | adminer | adminer | Interface web de la base, profil `outils`, port 8080 |
@@ -24,9 +24,9 @@ docker compose up -d --build
 curl http://localhost:8000/salles
 ```
 
-La première commande crée le fichier `.env` (jamais versionné) : remplace
-`<ton-identifiant-dockerhub>` par ton identifiant Docker Hub et choisis un mot
-de passe. La deuxième construit l'image de l'API et démarre les quatre
+La première commande crée le fichier `.env` (jamais versionné) : mon Docker ID
+est `zaydkassimi`, et le mot de passe de démonstration se change dans le `.env`
+local, jamais dans le dépôt. La deuxième construit l'image de l'API et démarre les quatre
 services. La troisième affiche la liste des trois salles et le compteur de
 visites.
 
